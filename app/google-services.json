@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "614836644721",
+    "project_id": "netvisionisp1",
+    "storage_bucket": "netvisionisp1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:614836644721:android:0aff96f5d06b4c7b5224d0",
+        "android_client_info": {
+          "package_name": "com.rudra.netvisionisp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJYYLC0Fu79isyJBurn2lSJAs3YvxtMYU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
