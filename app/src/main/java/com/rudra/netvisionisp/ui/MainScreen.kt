@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -51,6 +50,13 @@ fun MainScreen(viewModel: MainViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsState()
     val screens = listOf(Screen.Home, Screen.Clients, Screen.Routers, Screen.Alerts, Screen.Profile)
 
+    if (uiState.showAddDeviceDialog) {
+        AddDeviceDialog(
+            onDismiss = { viewModel.onEvent(MainEvent.OnDismissAddDeviceDialog) },
+            onConfirm = { name, type -> viewModel.onEvent(MainEvent.OnConfirmAddDevice(name, type)) }
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -95,7 +101,12 @@ fun MainScreen(viewModel: MainViewModel = hiltViewModel()) {
         NavHost(navController = navController, startDestination = Screen.Home.route, modifier = Modifier.padding(padding)) {
             composable(Screen.Home.route) { HomeScreen(uiState) }
             composable(Screen.Clients.route) { ClientsScreen() }
-            composable(Screen.Routers.route) { RoutersScreen() }
+            composable(Screen.Routers.route) { 
+                RoutersScreen(
+                    routers = uiState.routers,
+                    onRemoveRouter = { router -> viewModel.onEvent(MainEvent.OnRemoveRouter(router)) } 
+                )
+            }
             composable(Screen.Alerts.route) { AlertsScreen() }
             composable(Screen.Profile.route) { ProfileScreen() }
         }
